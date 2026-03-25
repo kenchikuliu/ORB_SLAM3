@@ -1,0 +1,113 @@
+{
+  "original": [
+    {
+      "image": "1403715886584058112.png",
+      "feature_count": 995,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715886634057984.png",
+      "feature_count": 998,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715886684058112.png",
+      "feature_count": 995,
+      "distribution_score": 0.48
+    },
+    {
+      "image": "1403715886734057984.png",
+      "feature_count": 998,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715886784058112.png",
+      "feature_count": 996,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715886834057984.png",
+      "feature_count": 992,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715886884058112.png",
+      "feature_count": 995,
+      "distribution_score": 0.48
+    },
+    {
+      "image": "1403715886934057984.png",
+      "feature_count": 994,
+      "distribution_score": 0.48
+    },
+    {
+      "image": "1403715886984058112.png",
+      "feature_count": 1000,
+      "distribution_score": 0.52
+    },
+    {
+      "image": "1403715887034057984.png",
+      "feature_count": 995,
+      "distribution_score": 0.52
+    }
+  ],
+  "severe": [
+    {
+      "image": "1403715886584058112.png",
+      "feature_count": 764,
+      "distribution_score": 0.44
+    },
+    {
+      "image": "1403715886634057984.png",
+      "feature_count": 737,
+      "distribution_score": 0.4
+    },
+    {
+      "image": "1403715886684058112.png",
+      "feature_count": 738,
+      "distribution_score": 0.4
+    },
+    {
+      "image": "1403715886734057984.png",
+      "feature_count": 747,
+      "distribution_score": 0.44
+    },
+    {
+      "image": "1403715886784058112.png",
+      "feature_count": 743,
+      "distribution_score": 0.44
+    },
+    {
+      "image": "1403715886834057984.png",
+      "feature_count": 750,
+      "distribution_score": 0.36
+    },
+    {
+      "image": "1403715886884058112.png",
+      "feature_count": 740,
+      "distribution_score": 0.48
+    },
+    {
+      "image": "1403715886934057984.png",
+      "feature_count": 755,
+      "distribution_score": 0.44
+    },
+    {
+      "image": "1403715886984058112.png",
+      "feature_count": 745,
+      "distribution_score": 0.4
+    },
+    {
+      "image": "1403715887034057984.png",
+      "feature_count": 753,
+      "distribution_score": 0.4
+    }
+  ],
+  "statistics": {
+    "original_mean": 995.8,
+    "severe_mean": 747.2,
+    "count_reduction_percent": 24.96485237999597,
+    "distribution_reduction_percent": 17.322834645669282,
+    "min_features_severe": 737
+  }
+}

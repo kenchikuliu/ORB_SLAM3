@@ -1,0 +1,23 @@
+{
+  "mh03_severe": {
+    "mean_features": 752.2,
+    "mean_response": 1.4754170576079213e-05,
+    "mean_distribution": 0.6399999999999999,
+    "mean_uniformity": 0.44305401755255636,
+    "matches_frame0_to_10": 408
+  },
+  "v103_severe": {
+    "mean_features": 747.2,
+    "mean_response": 4.4723928677688995e-05,
+    "mean_distribution": 0.42000000000000004,
+    "mean_uniformity": 0.3192944271784584,
+    "matches_frame0_to_10": 365
+  },
+  "comparative_advantage": {
+    "feature_count_diff": 5.0,
+    "response_diff": -2.996975810160978e-05,
+    "distribution_diff": 0.21999999999999986,
+    "uniformity_diff": 0.12375959037409795,
+    "match_count_diff": 43
+  }
+}

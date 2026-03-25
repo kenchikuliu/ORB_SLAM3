@@ -1,0 +1,41 @@
+{
+  "original": {
+    "mean_features": 995.8,
+    "mean_response": 0.0044391292288498245,
+    "mean_distribution": 0.508,
+    "mean_uniformity": 0.340975690311856,
+    "matches_frame0_to_10": 901
+  },
+  "mild": {
+    "mean_features": 897.8,
+    "mean_response": 0.00029592815787249187,
+    "mean_distribution": 0.5199999999999999,
+    "mean_uniformity": 0.30678813978966457,
+    "matches_frame0_to_10": 797
+  },
+  "severe": {
+    "mean_features": 747.2,
+    "mean_response": 4.4723928677688995e-05,
+    "mean_distribution": 0.42000000000000004,
+    "mean_uniformity": 0.3192944271784584,
+    "matches_frame0_to_10": 365
+  },
+  "threshold_criteria": {
+    "min_feature_count": 897.8,
+    "min_distribution_score": 0.5199999999999999,
+    "min_uniformity": 0.30678813978966457,
+    "min_matches": 797
+  },
+  "degradation_original_to_mild": {
+    "feature_count_change": -98.0,
+    "feature_count_percent": -9.841333601124724,
+    "distribution_change": 0.0119999999999999,
+    "uniformity_change": -0.03418755052219141
+  },
+  "improvement_severe_to_mild": {
+    "feature_count_change": 150.5999999999999,
+    "feature_count_percent": 20.155246252676648,
+    "distribution_change": 0.09999999999999987,
+    "uniformity_change": -0.012506287388793835
+  }
+}

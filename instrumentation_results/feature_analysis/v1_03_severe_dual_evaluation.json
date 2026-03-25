@@ -1,0 +1,42 @@
+{
+  "severe_original": {
+    "mean_features": 747.2,
+    "mean_distribution": 0.42000000000000004,
+    "mean_uniformity": 0.3192944271784584,
+    "matches_frame0_to_10": 365
+  },
+  "severe_dual_enhanced": {
+    "mean_features": 936.5,
+    "mean_distribution": 0.812,
+    "mean_uniformity": 0.2861130278995893,
+    "matches_frame0_to_10": 168
+  },
+  "improvement": {
+    "feature_count_change": 189.29999999999995,
+    "feature_count_percent": 25.334582441113483,
+    "distribution_change": 0.392,
+    "matching_change": -197
+  },
+  "threshold_validation": {
+    "feature_count_pass": true,
+    "distribution_pass": true,
+    "matching_pass": false,
+    "all_thresholds_passed": false
+  },
+  "threshold_criteria": {
+    "min_feature_count": 900,
+    "min_distribution_score": 0.52,
+    "min_matches": 800
+  },
+  "comparison_to_other_methods": {
+    "zerodce_feature_diff": -21.299999999999955,
+    "zerodce_distribution_diff": 0.35600000000000004,
+    "zerodce_matching_diff": -283,
+    "enlightengan_feature_diff": -43.299999999999955,
+    "enlightengan_distribution_diff": 0.3360000000000001,
+    "enlightengan_matching_diff": -265,
+    "bread_feature_diff": -37.700000000000045,
+    "bread_distribution_diff": 0.38000000000000006,
+    "bread_matching_diff": -237
+  }
+}

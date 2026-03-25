@@ -1,0 +1,1 @@
+./Examples/RGB-D/rgbd_tum Vocabulary/ORBvoc.txt Examples/RGB-D/TUM1.yaml /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz_validation /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz_validation/association.txt

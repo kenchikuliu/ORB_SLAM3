@@ -1,0 +1,30 @@
+
+ORB_SLAM3有两种运行方式：
+
+一.非ros模式的运行命令：
+cd /home/slam/ORB_SLAM3
+./run.sh
+
+备注：run.sh脚本说明：
+./Examples/RGB-D/rgbd_tum Vocabulary/ORBvoc.txt Examples/RGB-D/TUM1.yaml /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz_validation /home/slam/datasets/rgbd_dataset_freiburg3_walking_xyz_validation/association.txt
+
+二.ros模式的运行命令：
+cd /home/slam/ORB_SLAM3/Examples_old/ROS/ORB_SLAM3
+rosrun ORB_SLAM3 RGBD ../../../Vocabulary/ORBvoc.txt TUM1.yaml
+
+另外打开一个终端窗口执行：
+cd /home/slam/datasets
+rosbag play rgbd_dataset_freiburg3_walking_xyz.bag
+
+ROS模式修改 /home/slam/ORB_SLAM3/Examples_old/ROS/ORB_SLAM3/src/ros_rgbd.cc 文件中的深度相机和RGB相机话题可以运行自己的相机。
+
+
+数据集相关说明：
+datasets目录中内置了 rgbd_dataset_freiburg3_walking_xyz_validation 数据集
+数据集下载地址 https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+下载并解压数据集后，执行：
+python associate.py rgbd_dataset_freiburg3_walking_xyz_validation/rgb.txt rgbd_dataset_freiburg3_walking_xyz_validation/depth.txt > rgbd_dataset_freiburg3_walking_xyz_validation/association.txt
+其中：rgbd_dataset_freiburg3_walking_xyz_validation替换为你下载的数据集
+association.txt 可以随意命名。
+
+

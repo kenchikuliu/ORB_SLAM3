@@ -1,0 +1,296 @@
+{
+  "original": [
+    {
+      "frame_id": 0,
+      "features": 995,
+      "matches_next": 909,
+      "matches_skip5": 903,
+      "matches_skip10": 914
+    },
+    {
+      "frame_id": 1,
+      "features": 998,
+      "matches_next": 914,
+      "matches_skip5": 921,
+      "matches_skip10": 912
+    },
+    {
+      "frame_id": 2,
+      "features": 995,
+      "matches_next": 911,
+      "matches_skip5": 916,
+      "matches_skip10": 896
+    },
+    {
+      "frame_id": 3,
+      "features": 998,
+      "matches_next": 913,
+      "matches_skip5": 918,
+      "matches_skip10": 916
+    },
+    {
+      "frame_id": 4,
+      "features": 996,
+      "matches_next": 918,
+      "matches_skip5": 911,
+      "matches_skip10": 919
+    },
+    {
+      "frame_id": 5,
+      "features": 992,
+      "matches_next": 891,
+      "matches_skip5": 906,
+      "matches_skip10": 917
+    },
+    {
+      "frame_id": 6,
+      "features": 995,
+      "matches_next": 910,
+      "matches_skip5": 901,
+      "matches_skip10": 913
+    },
+    {
+      "frame_id": 7,
+      "features": 994,
+      "matches_next": 911,
+      "matches_skip5": 907,
+      "matches_skip10": 914
+    },
+    {
+      "frame_id": 8,
+      "features": 1000,
+      "matches_next": 915,
+      "matches_skip5": 917,
+      "matches_skip10": 917
+    },
+    {
+      "frame_id": 9,
+      "features": 995,
+      "matches_next": 903,
+      "matches_skip5": 912,
+      "matches_skip10": 908
+    },
+    {
+      "frame_id": 10,
+      "features": 998,
+      "matches_next": 913,
+      "matches_skip5": 908,
+      "matches_skip10": 900
+    },
+    {
+      "frame_id": 11,
+      "features": 996,
+      "matches_next": 905,
+      "matches_skip5": 920,
+      "matches_skip10": 918
+    },
+    {
+      "frame_id": 12,
+      "features": 996,
+      "matches_next": 921,
+      "matches_skip5": 925,
+      "matches_skip10": 908
+    },
+    {
+      "frame_id": 13,
+      "features": 993,
+      "matches_next": 916,
+      "matches_skip5": 912,
+      "matches_skip10": 923
+    },
+    {
+      "frame_id": 14,
+      "features": 999,
+      "matches_next": 918,
+      "matches_skip5": 917,
+      "matches_skip10": 920
+    },
+    {
+      "frame_id": 15,
+      "features": 995,
+      "matches_next": 911,
+      "matches_skip5": 899,
+      "matches_skip10": 918
+    },
+    {
+      "frame_id": 16,
+      "features": 993,
+      "matches_next": 910,
+      "matches_skip5": 916,
+      "matches_skip10": 920
+    },
+    {
+      "frame_id": 17,
+      "features": 998,
+      "matches_next": 915,
+      "matches_skip5": 914,
+      "matches_skip10": 904
+    },
+    {
+      "frame_id": 18,
+      "features": 999,
+      "matches_next": 912,
+      "matches_skip5": 913,
+      "matches_skip10": 922
+    },
+    {
+      "frame_id": 19,
+      "features": 999,
+      "matches_next": 908,
+      "matches_skip5": 905,
+      "matches_skip10": 904
+    }
+  ],
+  "severe": [
+    {
+      "frame_id": 0,
+      "features": 764,
+      "matches_next": 349,
+      "matches_skip5": 324,
+      "matches_skip10": 356
+    },
+    {
+      "frame_id": 1,
+      "features": 737,
+      "matches_next": 352,
+      "matches_skip5": 338,
+      "matches_skip10": 353
+    },
+    {
+      "frame_id": 2,
+      "features": 738,
+      "matches_next": 330,
+      "matches_skip5": 334,
+      "matches_skip10": 370
+    },
+    {
+      "frame_id": 3,
+      "features": 747,
+      "matches_next": 364,
+      "matches_skip5": 370,
+      "matches_skip10": 352
+    },
+    {
+      "frame_id": 4,
+      "features": 743,
+      "matches_next": 306,
+      "matches_skip5": 343,
+      "matches_skip10": 331
+    },
+    {
+      "frame_id": 5,
+      "features": 750,
+      "matches_next": 331,
+      "matches_skip5": 345,
+      "matches_skip10": 320
+    },
+    {
+      "frame_id": 6,
+      "features": 740,
+      "matches_next": 339,
+      "matches_skip5": 329,
+      "matches_skip10": 367
+    },
+    {
+      "frame_id": 7,
+      "features": 755,
+      "matches_next": 342,
+      "matches_skip5": 354,
+      "matches_skip10": 337
+    },
+    {
+      "frame_id": 8,
+      "features": 745,
+      "matches_next": 325,
+      "matches_skip5": 360,
+      "matches_skip10": 377
+    },
+    {
+      "frame_id": 9,
+      "features": 753,
+      "matches_next": 353,
+      "matches_skip5": 353,
+      "matches_skip10": 327
+    },
+    {
+      "frame_id": 10,
+      "features": 744,
+      "matches_next": 335,
+      "matches_skip5": 348,
+      "matches_skip10": 387
+    },
+    {
+      "frame_id": 11,
+      "features": 758,
+      "matches_next": 368,
+      "matches_skip5": 343,
+      "matches_skip10": 323
+    },
+    {
+      "frame_id": 12,
+      "features": 749,
+      "matches_next": 374,
+      "matches_skip5": 385,
+      "matches_skip10": 339
+    },
+    {
+      "frame_id": 13,
+      "features": 759,
+      "matches_next": 372,
+      "matches_skip5": 328,
+      "matches_skip10": 350
+    },
+    {
+      "frame_id": 14,
+      "features": 760,
+      "matches_next": 337,
+      "matches_skip5": 317,
+      "matches_skip10": 352
+    },
+    {
+      "frame_id": 15,
+      "features": 745,
+      "matches_next": 356,
+      "matches_skip5": 336,
+      "matches_skip10": 331
+    },
+    {
+      "frame_id": 16,
+      "features": 766,
+      "matches_next": 346,
+      "matches_skip5": 366,
+      "matches_skip10": 360
+    },
+    {
+      "frame_id": 17,
+      "features": 772,
+      "matches_next": 336,
+      "matches_skip5": 331,
+      "matches_skip10": 344
+    },
+    {
+      "frame_id": 18,
+      "features": 751,
+      "matches_next": 321,
+      "matches_skip5": 363,
+      "matches_skip10": 352
+    },
+    {
+      "frame_id": 19,
+      "features": 731,
+      "matches_next": 351,
+      "matches_skip5": 341,
+      "matches_skip10": 330
+    }
+  ],
+  "critical_pairs": {
+    "frame0_to_5": {
+      "original": 903,
+      "severe": 324
+    },
+    "frame0_to_10": {
+      "original": 914,
+      "severe": 356
+    }
+  }
+}

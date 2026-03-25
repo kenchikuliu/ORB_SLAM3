@@ -1,0 +1,158 @@
+diff --git a/src/Tracking.cc b/src/Tracking.cc
+index e5c2a4e..72df8a1 100644
+--- a/src/Tracking.cc
++++ b/src/Tracking.cc
+@@ -34,6 +34,7 @@
+ #include "GeometricTools.h"
+
+ #include <iostream>
++#include <fstream>
+
+ #include <mutex>
+ #include <chrono>
+@@ -3179,6 +3180,20 @@ bool Tracking::NeedNewKeyFrame()
+     else
+         c4=false;
+
++#ifdef LOG_KF_STATS
++    // LOG_KF_STATS: CSV log for NeedNewKeyFrame() decision variables
++    auto log_kf_stats = [&](bool decision)
++    {
++        ofstream ofs("kf_stats.csv", ios::app);
++        if(ofs.tellp() == 0)
++            ofs << "timestamp,frame_id,nRefMatches,mnMatchesInliers,bLocalMappingIdle,c1a,c1b,c1c,c2,decision\n";
++        ofs << mCurrentFrame.mTimeStamp << ',' << mCurrentFrame.mnId << ',' << nRefMatches << ','
++            << mnMatchesInliers << ',' << bLocalMappingIdle << ',' << c1a << ',' << c1b << ',' << c1c << ','
++            << c2 << ',' << decision << '\n';
++    };
++#endif
++
+     if(((c1a||c1b||c1c) && c2)||c3 ||c4)
+     {
+         // If the mapping accepts keyframes, insert keyframe.
+         // Otherwise send a signal to interrupt BA
+         if(bLocalMappingIdle || mpLocalMapper->IsInitializing())
+         {
++#ifdef LOG_KF_STATS
++            log_kf_stats(true);
++#endif
+             return true;
+         }
+         else
+         {
+             mpLocalMapper->InterruptBA();
+             if(mSensor!=System::MONOCULAR  && mSensor!=System::IMU_MONOCULAR)
+             {
+                 if(mpLocalMapper->KeyframesInQueue()<3)
++                {
++#ifdef LOG_KF_STATS
++                    log_kf_stats(true);
++#endif
+                     return true;
++                }
+                 else
++                {
++#ifdef LOG_KF_STATS
++                    log_kf_stats(false);
++#endif
+                     return false;
++                }
+             }
+             else
+             {
+                 //std::cout << "NeedNewKeyFrame: localmap is busy" << std::endl;
++#ifdef LOG_KF_STATS
++                log_kf_stats(false);
++#endif
+                 return false;
+             }
+         }
+     }
+     else
++    {
++#ifdef LOG_KF_STATS
++        log_kf_stats(false);
++#endif
+         return false;
++    }
+ }
+diff --git a/src/LocalMapping.cc b/src/LocalMapping.cc
+index 3f8a1dd..4e2180e 100644
+--- a/src/LocalMapping.cc
++++ b/src/LocalMapping.cc
+@@ -27,6 +27,7 @@
+ #include "Converter.h"
+ #include "GeometricTools.h"
+
++#include <fstream>
+ #include<mutex>
+ #include<chrono>
+
+@@ -399,6 +400,13 @@ void LocalMapping::CreateNewMapPoints()
+
+     ORBmatcher matcher(th,false);
+
++#ifdef LOG_KF_STATS
++    // LOG_KF_STATS: CSV log for CreateNewMapPoints() summary
++    size_t triangulationCandidates = 0;
++    size_t createdMapPoints = 0;
++    vector<float> vParallaxAngles;
++    vParallaxAngles.reserve(512);
++#endif
++
+     Sophus::SE3<float> sophTcw1 = mpCurrentKeyFrame->GetPose();
+     Eigen::Matrix<float,3,4> eigTcw1 = sophTcw1.matrix3x4();
+     Eigen::Matrix<float,3,3> Rcw1 = eigTcw1.block<3,3>(0,0);
+@@ -473,6 +481,10 @@ void LocalMapping::CreateNewMapPoints()
+
+         matcher.SearchForTriangulation(mpCurrentKeyFrame,pKF2,vMatchedIndices,false,bCoarse);
+
++#ifdef LOG_KF_STATS
++        triangulationCandidates += vMatchedIndices.size();
++#endif
++
+         Sophus::SE3<float> sophTcw2 = pKF2->GetPose();
+         Eigen::Matrix<float,3,4> eigTcw2 = sophTcw2.matrix3x4();
+         Eigen::Matrix<float,3,3> Rcw2 = eigTcw2.block<3,3>(0,0);
+@@ -596,6 +608,15 @@ void LocalMapping::CreateNewMapPoints()
+             Eigen::Vector3f ray2 = Rwc2 * xn2;
+             const float cosParallaxRays = ray1.dot(ray2)/(ray1.norm() * ray2.norm());
+
++#ifdef LOG_KF_STATS
++            {
++                float cosParallaxClamped = cosParallaxRays;
++                if(cosParallaxClamped < -1.0f) cosParallaxClamped = -1.0f;
++                else if(cosParallaxClamped > 1.0f) cosParallaxClamped = 1.0f;
++                vParallaxAngles.push_back(acos(cosParallaxClamped) * 57.2957795f);
++            }
++#endif
++
+             float cosParallaxStereo = cosParallaxRays+1;
+             float cosParallaxStereo1 = cosParallaxStereo;
+             float cosParallaxStereo2 = cosParallaxStereo;
+@@ -727,6 +748,10 @@ void LocalMapping::CreateNewMapPoints()
+
+             mpAtlas->AddMapPoint(pMP);
+             mlpRecentAddedMapPoints.push_back(pMP);
++#ifdef LOG_KF_STATS
++            createdMapPoints++;
++#endif
+         }
+     }
++
++#ifdef LOG_KF_STATS
++    float medianParallax = 0.0f;
++    if(!vParallaxAngles.empty())
++    {
++        const size_t mid = vParallaxAngles.size()/2;
++        nth_element(vParallaxAngles.begin(), vParallaxAngles.begin()+mid, vParallaxAngles.end());
++        medianParallax = vParallaxAngles[mid];
++    }
++
++    ofstream ofs("map_point_stats.csv", ios::app);
++    if(ofs.tellp() == 0)
++        ofs << "keyframe_id,triangulation_candidates,created_map_points,median_parallax_deg\n";
++    ofs << mpCurrentKeyFrame->mnId << ',' << triangulationCandidates << ',' << createdMapPoints << ','
++        << medianParallax << '\n';
++#endif
+ }
